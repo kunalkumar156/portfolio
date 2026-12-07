@@ -1,35 +1,52 @@
-import Hero from "@/components/home/Hero";
-import Expertise from "@/components/home/Expertise";
-import AboutMe from "@/components/home/AboutMe";
 import Head from "next/head";
-import Portfolio from "@/components/home/Portfolio";
-import ContactMe from "@/components/home/ContactMe";
-import Blogs from "@/components/home/Blogs";
+import Hero from "@/components/sections/Hero";
+import Marquee from "@/components/sections/Marquee";
+import Work from "@/components/sections/Work";
+import Evals from "@/components/sections/Evals";
+import Experience from "@/components/sections/Experience";
+import About from "@/components/sections/About";
+import Writing from "@/components/sections/Writing";
+import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
+import { SITE_URL } from "@/data/site";
+
+const title = "Kishor Kunal — Product Engineer & AI Evaluation Engineer";
+const description =
+  "Kishor Kunal builds production React and Next.js products (a headless Shopify storefront, the AuraUI component library) and writes benchmark tasks that frontier AI agents fail, for Turing and Handshake AI.";
 
 export default function Home() {
   return (
     <>
       <Head>
-        <title>Kishor Kunal | Personal Portfolio</title>
-        <meta
-          name="description"
-          content="This is the personal portfolio website of Kishor Kunal"
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <link rel="canonical" href={`${SITE_URL}/`} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={`${SITE_URL}/`} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={`${SITE_URL}/og.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:creator" content="@btwitskishor" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={`${SITE_URL}/og.png`} />
       </Head>
 
-      {/* Section-wise wrappers */}
-      <section className="relative overflow-hidden">
+      <main>
         <Hero />
-        <Expertise />
-        <AboutMe />
-        <Portfolio />
-        <Blogs />
-        <ContactMe />
-        <Footer />
-      </section>
+        <Marquee />
+        <Evals />
+        <Work />
+        <Experience />
+        <About />
+        <Writing />
+        <Contact />
+      </main>
+      <Footer />
     </>
   );
 }

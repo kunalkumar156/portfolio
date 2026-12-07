@@ -1,39 +1,32 @@
-// src/pages/_document.tsx
 import { Html, Head, Main, NextScript } from "next/document";
+import { SITE_URL, profile, socials } from "@/data/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: SITE_URL,
+  image: `${SITE_URL}/og.png`,
+  jobTitle: "Product Engineer & AI Evaluation Engineer",
+  address: { "@type": "PostalAddress", addressLocality: "Patna", addressCountry: "IN" },
+  alumniOf: "Patliputra University",
+  knowsAbout: ["Next.js", "React", "TypeScript", "AI evaluation", "Benchmark design", "Shopify"],
+  sameAs: socials.map((s) => s.href),
+};
 
 export default function Document() {
   return (
-    <Html lang="en">
+    <Html lang="en" className="bg-ink">
       <Head>
-        {/* Fonts */}
+        <meta name="theme-color" content="#08070B" />
+        <link rel="icon" href="/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin=""
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
           rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Geist+Mono:wght@400;500&family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap"
         />
-
-        {/* SEO Meta Tags */}
-        <meta property="og:title" content="Kishor Kunal Portfolio" />
-        <meta
-          property="og:description"
-          content="Explore Kishor Kunal's portfolio – web developer, creator of AuraUI, and open-source enthusiast."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="/ogImage.png" />
-
-        {/* Twitter Card for Better Preview */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Kishor Kunal Portfolio" />
-        <meta
-          name="twitter:description"
-          content="Explore Kishor Kunal's portfolio – web developer, creator of AuraUI, and open-source enthusiast."
-        />
-        <meta name="twitter:image" content="/ogImage.png" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </Head>
       <body>
         <Main />
